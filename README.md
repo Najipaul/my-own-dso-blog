@@ -9,14 +9,14 @@ The software supports rapid local development, customizable theming, and automat
 ## Table of Contents
 
 - [My Developer Blog](#my-developer-blog)
-    - [Repository Description](#repository-description)
-    - [Table of Contents](#table-of-contents)
-    - [Quickstart](#quickstart)
-        - [Prerequisites](#prerequisites)
-    - [Repository Structure](#repository-structure)
-    - [Deployment](#deployment)
-        - [Deploy to Github Pages](#deploy-to-github-pages)
-        - [Contributing](#contributing)
+  - [Repository Description](#repository-description)
+  - [Table of Contents](#table-of-contents)
+  - [Quickstart](#quickstart)
+    - [Prerequisites](#prerequisites)
+  - [Repository Structure](#repository-structure)
+  - [Deployment](#deployment)
+    - [Deploy to Github Pages](#deploy-to-github-pages)
+    - [Contributing](#contributing)
 
 ## Quickstart
 
@@ -26,25 +26,25 @@ The software supports rapid local development, customizable theming, and automat
 
 1. Installation
 
-    ```
-    $ npm install
-    ```
+   ```
+   $ npm install
+   ```
 
 2. Local Development
 
-    ```
-    $ npm start
-    ```
+   ```
+   $ npm start
+   ```
 
-    This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+   This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
 3. Build
 
-    ```
-    $ npm run build
-    ```
+   ```
+   $ npm run build
+   ```
 
-    This command generates static content into the `build` directory and can be served using any static contents hosting service.
+   This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
 4. Deployment
 
@@ -92,4 +92,3 @@ $ GIT_USER=<Your GitHub username> npm run deploy
 ```
 
 If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
-

@@ -30,13 +30,10 @@ require('dotenv').config();
 const port = process.env.PORT || 3000;
 const dbUrl = process.env.DATABASE_URL;
 const secretKey = process.env.SECRET_KEY;
-
-console.log(`Server is running on port: ${port}`);
 ```
 
 #### Access the environment variables:
 
 ```js title="app.js"
-console.log(process.env.PORT);  // Output: 3000
 ```
     
