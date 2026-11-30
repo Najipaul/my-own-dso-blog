@@ -36,4 +36,3 @@ const secretKey = process.env.SECRET_KEY;
 
 ```js title="app.js"
 ```
-    

@@ -5,7 +5,7 @@ WORKDIR /app
 ARG BLOG_ENABLED=false
 ARG DEPLOYMENT_URL="https://najipaul.github.io"
 ARG DEPLOYMENT_BRANCH="main"
-ARG GITHUB_ORG="spmse"
+ARG GITHUB_ORG="najipaul"
 ARG GITHUB_PROJECT="my-own-dso-blog"
 
 COPY . $WORKDIR

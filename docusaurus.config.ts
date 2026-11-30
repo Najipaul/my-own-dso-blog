@@ -7,7 +7,9 @@ dotenvconfig();
 
 /* TODO: change to read configuration from environment */
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-const gitRepositoryUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/Najipaul/my-own-dso-blog';
+const gitRepositoryUrl =
+  process.env.GIT_REPOSITORY_URL ??
+  'https://github.com/Najipaul/my-own-dso-blog';
 const config: Config = {
   title: 'Lerntagebuch',
   tagline:
@@ -91,7 +93,7 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://github.com/Najipaul/my-own-dso-blog',
+          href: gitRepositoryUrl,
           label: 'Github',
           position: 'right',
         },
@@ -118,7 +120,7 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/Najipaul/my-own-dso-blog',
+              href: gitRepositoryUrl,
             },
             {
               label: 'Template',
