@@ -16,7 +16,6 @@ The software supports rapid local development, customizable theming, and automat
   - [Repository Structure](#repository-structure)
   - [Deployment](#deployment)
     - [Deploy to Github Pages](#deploy-to-github-pages)
-    - [Contributing](#contributing)
 
 ## Quickstart
 
@@ -48,15 +47,9 @@ The software supports rapid local development, customizable theming, and automat
 
 4. Deployment
 
-The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow whenever a commit is pushed to the main branch.
+   The website is automatically deployed to GitHub Pages via GitHub Actions whenever a commit is pushed to the `main` branch. No manual deployment command is required.
 
-In order to deploy onto Github Pages, ensure that your `docusaurus.config.ts` conforms with the [documentation guidelines](https://docusaurus.io/docs/deployment#deploying-to-github-pages). After that is ensured run the following command to deploy:
-
-```
-$ USE_SSH=true npm run deploy
-```
-
-For detailed information about deploying this Docusaurus project, refer to the [Deployment](#deployment) section below.
+   For detailed information about deploying this Docusaurus project, refer to the [Deployment](#deployment) section below.
 
 ## Repository Structure
 
@@ -79,16 +72,12 @@ New content can be added as follows:
 
 ### Deploy to Github Pages
 
-To deploy using SSH:
+Deployment is fully automated using GitHub Actions:
 
-```
-$ USE_SSH=true npm run deploy
-```
+1. A push or pull request targeting `main` triggers the workflow `.github/workflows/main.yml`.
+2. It calls the reusable workflow `.github/workflows/deploy.yaml`, which installs dependencies, runs the typecheck, creates the `.env` file from `example.env` and builds the website.
+3. Only on the `main` branch, the build output is uploaded and deployed to GitHub Pages. Pull requests are built but not deployed.
 
-To deploy without using SSH, run:
+Configuration values (e.g. `DEPLOYMENT_URL`, `BASE_URL`) are read from `example.env` during the build.
 
-```
-$ GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+> **Note:** In the repository settings under *Settings → Pages*, the source must be set to **GitHub Actions**.

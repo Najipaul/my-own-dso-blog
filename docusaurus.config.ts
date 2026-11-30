@@ -1,16 +1,17 @@
-import { themes as prismThemes } from 'prism-react-renderer';
-import type { Config } from '@docusaurus/types';
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import { config as dotenvconfig } from 'dotenv';
+import {config as dotenvconfig} from 'dotenv';
 
 dotenvconfig();
 
 /* TODO: change to read configuration from environment */
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-const repoUrl = `https://github.com/Najipaul/${process.env.MY_GITHUB_PROJECT ?? 'my-own-dso-blog'}`;
+const gitRepositoryUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/Najipaul/my-own-dso-blog';
 const config: Config = {
   title: 'Lerntagebuch',
-  tagline: 'Naji Khalifeh - DevSecOps Enthusiast with a passion for details and efficiency',
+  tagline:
+    'Naji Khalifeh - DevSecOps Enthusiast with a passion for details and efficiency',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
@@ -21,8 +22,8 @@ const config: Config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: process.env.MY_GITHUB_ORG, // Usually your GitHub org/user name.
-  projectName: process.env.MY_GITHUB_PROJECT, // Usually your repo name.
+  organizationName: process.env.GITHUB_ORG, // Usually your GitHub org/user name.
+  projectName: process.env.GITHUB_PROJECT, // Usually your repo name.
 
   deploymentBranch: process.env.DEPLOYMENT_BRANCH,
   onBrokenLinks: 'throw',
@@ -34,7 +35,7 @@ const config: Config = {
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace 'en' with 'zh-Hans'.
+  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -48,7 +49,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           // Please change this to your repo.
           // Remove this to remove the 'edit this page' links.
-          editUrl: repoUrl,
+          editUrl: `${gitRepositoryUrl}/tree/main/`,
         },
         blog: blogEnabled
           ? {
@@ -59,7 +60,7 @@ const config: Config = {
               },
               // Please change this to your repo.
               // Remove this to remove the 'edit this page' links.
-              editUrl: repoUrl,
+              editUrl: `${gitRepositoryUrl}/tree/main/`,
               // Useful options to enforce blogging best practices
               onInlineTags: 'warn',
               onInlineAuthors: 'warn',
@@ -137,7 +138,7 @@ const config: Config = {
         {
           className: 'theme-code-block-highlighted-line',
           line: 'highlight-next-line',
-          block: { start: 'highlight-start', end: 'highlight-end' },
+          block: {start: 'highlight-start', end: 'highlight-end'},
         },
         {
           className: 'code-block-error-line',
@@ -149,7 +150,11 @@ const config: Config = {
 };
 
 if (blogEnabled) {
-  (config.themeConfig!.navbar as any).items.push({ to: '/blog', label: 'Blog', position: 'left' });
+  (config.themeConfig!.navbar as any).items.push({
+    to: '/blog',
+    label: 'Blog',
+    position: 'left',
+  });
   (config.themeConfig!.footer as any).links
     .find((group: any) => group.title === 'More')
     .items.push({
