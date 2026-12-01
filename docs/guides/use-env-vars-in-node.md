@@ -39,4 +39,3 @@ console.log(`Server is running on port: ${port}`);
 ```js title="app.js"
 console.log(process.env.PORT);  // Output: 3000
 ```
-    
