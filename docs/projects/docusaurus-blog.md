@@ -1,18 +1,14 @@
 # Docusaurus Blog
 
-<!--INSERT YOUR BRIEF DESCRIPTION HERE -->
-
-Dieses Projekt ist mein persönliches Lerntagebuch. Es ist eine statische Website, die mit [Docusaurus](https://docusaurus.io/) gebaut und automatisch über GitHub Actions auf GitHub Pages veröffentlicht wird. Hier dokumentiere ich meine IT-Projekte und alles, was ich im DevSecOps-Kurs der Developer Akademie lerne.
+This project is my personal learning journal. It is a static website built with [Docusaurus](https://docusaurus.io/) and published automatically to GitHub Pages via GitHub Actions. Here I document my IT projects and everything I learn in the DevSecOps course of the Developer Akademie.
 
 ## TOC
 
-<!--INSERT YOUR TABLE OF CONTENTS HERE -->
-
 - [Quickstart](#quickstart)
 - [Description](#description)
-  - [Konfiguration über Umgebungsvariablen](#konfiguration-über-umgebungsvariablen)
-  - [Automatisches Deployment](#automatisches-deployment)
-  - [Blog aktivieren](#blog-aktivieren)
+  - [Configuration via environment variables](#configuration-via-environment-variables)
+  - [Automated deployment](#automated-deployment)
+  - [Enabling the blog](#enabling-the-blog)
 - [Further References](#further-references)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
@@ -27,7 +23,7 @@ Checkout this repository to see the code/implementation
 
 ## Quickstart
 
-1. Repository klonen und Abhängigkeiten installieren:
+1. Clone the repository and install the dependencies:
 
    ```bash
    git clone https://github.com/Najipaul/my-own-dso-blog.git
@@ -35,19 +31,19 @@ Checkout this repository to see the code/implementation
    npm install
    ```
 
-2. Konfigurationsdatei aus der Vorlage anlegen und bei Bedarf anpassen:
+2. Create the configuration file from the template and adjust it if needed:
 
    ```bash
    cp example.env .env
    ```
 
-3. Lokalen Entwicklungsserver starten:
+3. Start the local development server:
 
    ```bash
    npm start
    ```
 
-4. Produktions-Build erstellen und testen:
+4. Create and test a production build:
 
    ```bash
    npm run build
@@ -56,39 +52,40 @@ Checkout this repository to see the code/implementation
 
 ## Description
 
-Die Seite basiert auf dem `dev-blog-template` der Developer Akademie. Ich habe das Template an meinen eigenen GitHub-Account angepasst und so konfiguriert, dass es ohne manuelle Schritte gebaut und veröffentlicht wird.
+The site is based on the `dev-blog-template` of the Developer Akademie. I adapted the template to my own GitHub account and configured it so that it is built and published without any manual steps.
 
-### Konfiguration über Umgebungsvariablen
+### Configuration via environment variables
 
-Projektspezifische Werte stehen nicht fest im Code von `docusaurus.config.ts`, sondern werden mit [dotenv](https://www.npmjs.com/package/dotenv) aus einer `.env`-Datei gelesen. Die Datei `example.env` dient als Vorlage und wird auch in der Pipeline verwendet. Die echte `.env` ist über die `.gitignore` vom Repository ausgeschlossen.
+Project-specific values are not hard-coded in `docusaurus.config.ts`. Instead they are read from a `.env` file using [dotenv](https://www.npmjs.com/package/dotenv). The file `example.env` serves as a template and is also used in the pipeline. The real `.env` is excluded from the repository via `.gitignore`.
 
-| Variable            | Bedeutung                                                     |
-| ------------------- | ------------------------------------------------------------- |
-| `DEPLOYMENT_URL`    | Domain, unter der die Seite erreichbar ist                    |
-| `BASE_URL`          | Pfad unterhalb der Domain, bei GitHub Pages `/<repo-name>/`   |
-| `DEPLOYMENT_BRANCH` | Branch, von dem aus veröffentlicht wird                       |
-| `GITHUB_ORG`        | GitHub-Benutzer bzw. Organisation                             |
-| `GITHUB_PROJECT`    | Name des Repositorys                                          |
-| `BLOG_ENABLED`      | Schaltet den Blog-Bereich ein (`true`) oder aus               |
+| Variable             | Meaning                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| `DEPLOYMENT_URL`     | Domain under which the site is served                          |
+| `BASE_URL`           | Path below the domain, for GitHub Pages `/<repo-name>/`        |
+| `DEPLOYMENT_BRANCH`  | Branch the site is published from                              |
+| `GITHUB_ORG`         | GitHub user or organization                                    |
+| `GITHUB_PROJECT`     | Name of the repository                                         |
+| `GIT_REPOSITORY_URL` | URL of the repository, used for GitHub and "edit this page" links |
+| `BLOG_ENABLED`       | Enables the blog section (`true`), disabled by default (`false`) |
 
-### Automatisches Deployment
+### Automated deployment
 
-Das Deployment läuft vollständig über GitHub Actions:
+The deployment runs entirely on GitHub Actions:
 
-1. Bei jedem Push auf einen Feature-Branch wird automatisch ein Pull Request nach `main` erstellt (`create-pr.yaml`).
-2. Bei Pull Requests und Pushes auf `main` startet `main.yml` den wiederverwendbaren Workflow `deploy.yaml`.
-3. `deploy.yaml` installiert die Abhängigkeiten, führt einen Typecheck aus, erzeugt die `.env` aus `example.env` und baut die Seite.
-4. Nur auf dem Default-Branch `main` wird das Build-Ergebnis anschließend auf GitHub Pages veröffentlicht.
+1. Every push to a feature branch automatically creates a pull request to `main` (`create-pr.yaml`).
+2. On pull requests and pushes to `main`, `main.yml` starts the reusable workflow `deploy.yaml`.
+3. `deploy.yaml` installs the dependencies, runs a typecheck, creates the `.env` from `example.env` and builds the site.
+4. Only on the default branch `main` is the build output then published to GitHub Pages.
 
-So wird jede Änderung schon im Pull Request gebaut und geprüft, bevor sie live geht.
+This way every change is already built and checked in the pull request before it goes live.
 
-### Blog aktivieren
+### Enabling the blog
 
-Ob der Blog-Bereich unter `/blog` angezeigt wird, steuert die Variable `BLOG_ENABLED`. Ist sie auf `true` gesetzt, fügt die Konfiguration den Blog automatisch in die Navigationsleiste und in den Footer ein. Neue Beiträge werden als Markdown-Dateien im Ordner `blog/` angelegt.
+Whether the blog section under `/blog` is shown is controlled by the variable `BLOG_ENABLED`. It is disabled by default, as in the template. When it is set to `true`, the configuration automatically adds the blog to the navbar and the footer. New posts are created as Markdown files in the `blog/` folder.
 
 ## Further References
 
-- [Docusaurus Dokumentation](https://docusaurus.io/docs)
-- [Docusaurus: Deployment auf GitHub Pages](https://docusaurus.io/docs/deployment#deploying-to-github-pages)
-- [GitHub Actions Dokumentation](https://docs.github.com/actions)
+- [Docusaurus documentation](https://docusaurus.io/docs)
+- [Docusaurus: Deploying to GitHub Pages](https://docusaurus.io/docs/deployment#deploying-to-github-pages)
+- [GitHub Actions documentation](https://docs.github.com/actions)
 - [Template: dev-blog-template](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template)
